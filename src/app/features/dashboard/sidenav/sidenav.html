@@ -1,0 +1,34 @@
+<mat-nav-list>
+
+  <a mat-list-item (click)="selectView('notes')" [class.active]="currentView === 'notes'">
+    <mat-icon matListItemIcon>lightbulb</mat-icon>
+    <span matListItemTitle>Notes</span>
+  </a>
+
+  <a mat-list-item (click)="selectView('reminders')" [class.active]="currentView === 'reminders'">
+    <mat-icon matListItemIcon>notifications</mat-icon>
+    <span matListItemTitle>Reminders</span>
+  </a>
+
+  <!-- Dynamic Labels -->
+  <a mat-list-item *ngFor="let label of labels" (click)="selectView('label-' + label.name)" [class.active]="currentView === 'label-' + label.name">
+    <mat-icon matListItemIcon>label</mat-icon>
+    <span matListItemTitle>{{ label.name }}</span>
+  </a>
+
+  <a mat-list-item (click)="openEditLabels()">
+    <mat-icon matListItemIcon>edit</mat-icon>
+    <span matListItemTitle>Edit labels</span>
+  </a>
+
+  <a mat-list-item (click)="selectView('archive')" [class.active]="currentView === 'archive'">
+    <mat-icon matListItemIcon>archive</mat-icon>
+    <span matListItemTitle>Archive</span>
+  </a>
+
+  <a mat-list-item (click)="selectView('trash')" [class.active]="currentView === 'trash'">
+    <mat-icon matListItemIcon>delete</mat-icon>
+    <span matListItemTitle>Trash</span>
+  </a>
+
+</mat-nav-list>

@@ -1,0 +1,10 @@
+@use './light-theme';
+@use './dark-theme';
+
+body {
+
+  background: var(--background);
+
+  color: var(--text);
+
+}

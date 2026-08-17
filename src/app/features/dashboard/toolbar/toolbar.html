@@ -1,0 +1,100 @@
+<mat-toolbar class="toolbar">
+
+  <!-- Menu -->
+  <button
+    mat-icon-button
+    class="icon-button"
+    (click)="toggleMenu()">
+
+    <mat-icon>menu</mat-icon>
+
+  </button>
+
+  <!-- Logo -->
+  <div class="logo-container">
+
+    <img
+      src="/images/logo.png"
+      alt="Fundoo"
+      class="logo">
+
+    <span class="title">
+      Fundoo
+    </span>
+
+  </div>
+
+  <!-- Search -->
+  <div class="search-container">
+
+    <mat-icon class="search-icon">
+      search
+    </mat-icon>
+
+    <input
+      [(ngModel)]="searchText"
+      (ngModelChange)="onSearchChange()"
+      type="text"
+      placeholder="Search">
+
+  </div>
+
+  <span class="spacer"></span>
+
+  <!-- Toolbar Actions -->
+  <div class="toolbar-actions">
+
+    <button
+      mat-icon-button
+      class="icon-button"
+      (click)="refresh()">
+
+      <mat-icon>refresh</mat-icon>
+
+    </button>
+
+    <button
+      mat-icon-button
+      class="icon-button"
+      (click)="toggleView()">
+
+      <mat-icon>
+        {{ isGridView ? 'grid_view' : 'view_agenda' }}
+      </mat-icon>
+
+    </button>
+
+    <button
+      mat-icon-button
+      class="icon-button"
+      (click)="toggleTheme()">
+
+      <mat-icon>
+        {{ isDarkTheme() ? 'light_mode' : 'dark_mode' }}
+      </mat-icon>
+
+    </button>
+<!-- Apps -->
+<button
+  mat-icon-button
+  class="icon-button">
+
+  <mat-icon>apps</mat-icon>
+
+</button>
+
+<!-- Profile -->
+<button
+  mat-icon-button
+  class="profile-button"
+  (click)="openProfile()">
+
+  <div class="avatar-circle-small">
+    {{ userInitial }}
+  </div>
+
+</button>
+
+  </div>
+
+</mat-toolbar>

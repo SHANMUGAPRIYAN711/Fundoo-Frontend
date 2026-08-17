@@ -1,0 +1,33 @@
+.preset-item {
+  cursor: pointer;
+  border-radius: 4px;
+
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.04);
+  }
+}
+
+.custom-section {
+  padding: 16px 0;
+
+  h4 {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    color: #5f6368;
+    font-weight: 500;
+  }
+}
+
+.custom-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.date-field {
+  flex: 1;
+}
+
+.time-field {
+  flex: 1;
+}

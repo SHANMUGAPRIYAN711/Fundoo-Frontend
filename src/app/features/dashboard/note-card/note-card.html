@@ -1,0 +1,98 @@
+<mat-card class="note-card" [style.background-color]="note.color || '#ffffff'" (click)="onEdit()">
+
+  <!-- Header -->
+  <div class="header">
+    <span class="title">
+      {{ note.title }}
+    </span>
+
+    <button mat-icon-button (click)="onTogglePin($event)">
+      <mat-icon>
+        {{ note.pinned ? 'push_pin' : 'push_pin' }}
+      </mat-icon>
+    </button>
+  </div>
+
+  <!-- Description -->
+  <div class="content" style="white-space: pre-wrap;">
+    {{ note.description }}
+  </div>
+
+  <!-- Meta Data (Labels, Reminders, Collaborators) -->
+  <div class="meta-data-container" *ngIf="(note.labels && note.labels.length) || (note.reminders && note.reminders.length) || (note.collaborators && note.collaborators.length)">
+    
+    <div class="chip" *ngFor="let reminder of note.reminders" title="Reminder">
+      <mat-icon style="font-size: 14px; width: 14px; height: 14px;">schedule</mat-icon>
+      {{ reminder.remindAt | date:'short' }}
+    </div>
+
+    <div class="chip" *ngFor="let label of note.labels" title="Label">
+      <mat-icon style="font-size: 14px; width: 14px; height: 14px;">label</mat-icon>
+      {{ label.name }}
+    </div>
+
+    <div class="chip collaborator-chip" *ngFor="let collab of note.collaborators" [title]="collab.email">
+      <mat-icon style="font-size: 14px; width: 14px; height: 14px;">person</mat-icon>
+      {{ collab.email.charAt(0).toUpperCase() }}
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <ng-container *ngIf="!note.trashed">
+      <button mat-icon-button (click)="onOpenReminder($event)">
+        <mat-icon>notifications_none</mat-icon>
+      </button>
+
+      <button mat-icon-button (click)="onOpenCollaborator($event)">
+        <mat-icon>person_add</mat-icon>
+      </button>
+
+      <button mat-icon-button [matMenuTriggerFor]="colorMenu" (click)="$event.stopPropagation()">
+        <mat-icon>palette</mat-icon>
+      </button>
+
+      <button mat-icon-button (click)="$event.stopPropagation()">
+        <mat-icon>image</mat-icon>
+      </button>
+
+      <button mat-icon-button (click)="onToggleArchive($event)">
+        <mat-icon>archive</mat-icon>
+      </button>
+
+      <button mat-icon-button [matMenuTriggerFor]="moreMenu" (click)="$event.stopPropagation()">
+        <mat-icon>more_vert</mat-icon>
+      </button>
+    </ng-container>
+
+    <ng-container *ngIf="note.trashed">
+      <button mat-icon-button (click)="onRestore($event)" title="Restore">
+        <mat-icon>restore_from_trash</mat-icon>
+      </button>
+      <button mat-icon-button (click)="onDeleteForever($event)" title="Delete Forever">
+        <mat-icon>delete_forever</mat-icon>
+      </button>
+    </ng-container>
+  </div>
+
+</mat-card>
+
+<mat-menu #moreMenu="matMenu">
+  <button mat-menu-item (click)="onToggleTrash($event)">
+    Delete note
+  </button>
+  <button mat-menu-item (click)="onAddLabel($event)">
+    Add label
+  </button>
+</mat-menu>
+
+<mat-menu #colorMenu="matMenu" yPosition="above" class="color-palette-menu">
+  <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 8px;">
+    <div *ngFor="let c of colors"
+         [style.background-color]="c"
+         (click)="onColorSelect(c); $event.stopPropagation();"
+         style="width: 24px; height: 24px; border-radius: 50%; cursor: pointer; border: 1px solid #ddd;">
+    </div>
+  </div>
+</mat-menu>

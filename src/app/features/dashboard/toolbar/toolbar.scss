@@ -1,0 +1,183 @@
+.toolbar {
+
+  height: 64px;
+
+  padding: 0 16px;
+
+  background: var(--toolbar);
+
+  color: var(--text);
+
+  border-bottom: 1px solid var(--border);
+
+  display: flex;
+
+  align-items: center;
+
+  position: sticky;
+
+  top: 0;
+
+  z-index: 1000;
+}
+
+/* ---------------- Logo ---------------- */
+
+.logo-container {
+
+  display: flex;
+
+  align-items: center;
+
+  width: 190px;
+
+  margin-left: 8px;
+
+  user-select: none;
+}
+
+.logo {
+
+  width: 40px;
+
+  height: 40px;
+
+  object-fit: contain;
+}
+
+.title {
+
+  margin-left: 10px;
+
+  font-size: 30px;
+
+  font-weight: 400;
+
+  color: var(--text);
+}
+
+/* ---------------- Search ---------------- */
+
+.search-container {
+
+  width: 720px;
+
+  max-width: 100%;
+
+  height: 48px;
+
+  display: flex;
+
+  align-items: center;
+
+  background: var(--search);
+
+  border-radius: 8px;
+
+  padding: 0 18px;
+
+  transition: .25s;
+}
+
+.search-container:hover {
+
+  background: var(--hover);
+}
+
+.search-container:focus-within {
+
+  background: var(--surface);
+
+  box-shadow:
+      0 1px 3px rgba(60,64,67,.30),
+      0 4px 8px rgba(60,64,67,.15);
+}
+
+.search-icon {
+
+  color: #5f6368;
+}
+
+.search-container input {
+
+  flex: 1;
+
+  margin-left: 16px;
+
+  border: none;
+
+  outline: none;
+
+  background: transparent;
+
+  color: var(--text);
+
+  font-size: 16px;
+}
+
+/* ---------------- Spacer ---------------- */
+
+.spacer {
+
+  flex: 1;
+}
+
+/* ---------------- Actions ---------------- */
+
+.toolbar-actions {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 4px;
+}
+
+.icon-button {
+
+  width: 40px;
+
+  height: 40px;
+
+  border-radius: 50%;
+
+  transition: background .2s;
+}
+
+.icon-button:hover {
+
+  background: var(--hover);
+}
+
+.profile-button {
+  margin-left: 8px;
+}
+
+.avatar-circle-small {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #1a73e8;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.profile-image {
+
+  width: 34px;
+
+  height: 34px;
+
+  border-radius: 50%;
+
+  object-fit: cover;
+}
+
+mat-icon {
+
+  color: #5f6368;
+}

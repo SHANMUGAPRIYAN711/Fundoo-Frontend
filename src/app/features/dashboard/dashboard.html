@@ -1,0 +1,53 @@
+<app-toolbar (menuClick)="toggleSidenav()"></app-toolbar>
+
+<mat-sidenav-container class="dashboard-container">
+
+  <!-- Left Sidebar -->
+  <mat-sidenav
+    #drawer
+    mode="side"
+    opened
+    class="dashboard-sidenav">
+
+    <app-sidenav></app-sidenav>
+
+  </mat-sidenav>
+
+  <!-- Main Content -->
+  <mat-sidenav-content class="dashboard-content">
+
+    <!-- Create Note -->
+    <app-create-note></app-create-note>
+
+    <!-- Notes -->
+    <div class="notes-container" [ngClass]="{'grid-view': isGridView, 'list-view': !isGridView}">
+      
+      <!-- Pinned Notes Section -->
+      <div *ngIf="pinnedNotes.length > 0" class="notes-section">
+        <h4 class="section-title">PINNED</h4>
+        <div class="notes-grid">
+          <app-note-card
+            *ngFor="let note of pinnedNotes"
+            [note]="note"
+            (action)="onNoteAction($event, note)">
+          </app-note-card>
+        </div>
+      </div>
+
+      <!-- Others Section -->
+      <div *ngIf="otherNotes.length > 0" class="notes-section">
+        <h4 class="section-title" *ngIf="pinnedNotes.length > 0">OTHERS</h4>
+        <div class="notes-grid">
+          <app-note-card
+            *ngFor="let note of otherNotes"
+            [note]="note"
+            (action)="onNoteAction($event, note)">
+          </app-note-card>
+        </div>
+      </div>
+
+    </div>
+
+  </mat-sidenav-content>
+
+</mat-sidenav-container>

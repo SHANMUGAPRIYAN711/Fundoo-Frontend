@@ -1,0 +1,50 @@
+<h2 mat-dialog-title>Add Reminder</h2>
+
+<mat-dialog-content>
+
+  <!-- Preset Options -->
+  <mat-list>
+    <mat-list-item class="preset-item" (click)="setPresetReminder('later-today')">
+      <mat-icon matListItemIcon>schedule</mat-icon>
+      <div matListItemTitle>Later today</div>
+      <div matListItemLine>8:00 PM</div>
+    </mat-list-item>
+
+    <mat-list-item class="preset-item" (click)="setPresetReminder('tomorrow')">
+      <mat-icon matListItemIcon>today</mat-icon>
+      <div matListItemTitle>Tomorrow</div>
+      <div matListItemLine>8:00 AM</div>
+    </mat-list-item>
+
+    <mat-list-item class="preset-item" (click)="setPresetReminder('next-week')">
+      <mat-icon matListItemIcon>date_range</mat-icon>
+      <div matListItemTitle>Next week</div>
+      <div matListItemLine>Mon, 8:00 AM</div>
+    </mat-list-item>
+  </mat-list>
+
+  <mat-divider></mat-divider>
+
+  <!-- Custom Date/Time -->
+  <div class="custom-section">
+    <h4>Pick date &amp; time</h4>
+    <div class="custom-row">
+      <mat-form-field appearance="outline" class="date-field">
+        <mat-label>Date</mat-label>
+        <input matInput type="date" [(ngModel)]="customDate">
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="time-field">
+        <mat-label>Time</mat-label>
+        <input matInput type="time" [(ngModel)]="customTime">
+      </mat-form-field>
+    </div>
+    <button mat-stroked-button color="primary" (click)="setCustomReminder()" [disabled]="isAdding || !customDate || !customTime">
+      Save
+    </button>
+  </div>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="close()">Cancel</button>
+</mat-dialog-actions>

@@ -1,0 +1,26 @@
+<h2 mat-dialog-title>Label note</h2>
+
+<mat-dialog-content>
+
+  <div class="search-box">
+    <input type="text" [(ngModel)]="searchText" placeholder="Enter label name" maxlength="50">
+    <mat-icon>search</mat-icon>
+  </div>
+
+  <div class="labels-list">
+    <div *ngFor="let label of filteredLabels" class="label-item">
+      <mat-checkbox 
+        [checked]="hasLabel(label.id)"
+        (change)="toggleLabel(label, $event.checked)">
+        {{ label.name }}
+      </mat-checkbox>
+    </div>
+    
+    <p *ngIf="filteredLabels.length === 0" class="empty-text">No labels found.</p>
+  </div>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="close()">Done</button>
+</mat-dialog-actions>

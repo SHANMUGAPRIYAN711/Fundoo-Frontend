@@ -1,0 +1,117 @@
+<div class="register-container">
+
+  <mat-card class="register-card">
+
+    <!-- Logo -->
+    <div class="logo-section">
+
+      <img
+        src="/images/logo.png"
+        alt="Fundoo Notes"
+        class="logo">
+
+      <h1>Fundoo Notes</h1>
+
+      <p>Welcome Back</p>
+
+    </div>
+
+    <mat-card-content>
+
+      <form
+        [formGroup]="loginForm"
+        (ngSubmit)="onSubmit()">
+
+        <!-- Email -->
+
+        <mat-form-field appearance="outline">
+
+          <mat-label>Email</mat-label>
+
+          <input
+            matInput
+            type="email"
+            placeholder="Enter Email"
+            formControlName="email">
+
+          <mat-error
+            *ngIf="loginForm.get('email')?.hasError('required') &&
+                   loginForm.get('email')?.touched">
+
+            Email is required
+
+          </mat-error>
+
+          <mat-error
+            *ngIf="loginForm.get('email')?.hasError('email') &&
+                   loginForm.get('email')?.touched">
+
+            Enter a valid email
+
+          </mat-error>
+
+        </mat-form-field>
+
+        <!-- Password -->
+
+        <mat-form-field appearance="outline">
+
+          <mat-label>Password</mat-label>
+
+          <input
+            matInput
+            [type]="hidePassword ? 'password' : 'text'"
+            placeholder="Enter Password"
+            formControlName="password">
+
+          <button
+            mat-icon-button
+            matSuffix
+            type="button"
+            (click)="togglePassword()">
+
+            <mat-icon>
+
+              {{ hidePassword ? 'visibility_off' : 'visibility' }}
+
+            </mat-icon>
+
+          </button>
+
+          <mat-error
+            *ngIf="loginForm.get('password')?.hasError('required') &&
+                   loginForm.get('password')?.touched">
+
+            Password is required
+
+          </mat-error>
+
+        </mat-form-field>
+
+        <mat-card-actions>
+
+          <button
+            mat-raised-button
+            color="primary"
+            type="submit"
+            [disabled]="loginForm.invalid || isSubmitting">
+
+            {{ isSubmitting ? 'Logging in...' : 'Login' }}
+
+          </button>
+
+          <a routerLink="/register">
+
+            Create Account
+
+          </a>
+
+        </mat-card-actions>
+
+      </form>
+
+    </mat-card-content>
+
+  </mat-card>
+
+</div>

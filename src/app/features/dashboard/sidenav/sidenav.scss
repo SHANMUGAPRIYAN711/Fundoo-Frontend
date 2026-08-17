@@ -1,0 +1,35 @@
+mat-nav-list {
+
+  padding-top: 12px;
+
+}
+
+a {
+
+  height: 48px;
+
+  border-radius: 0 24px 24px 0;
+
+  margin-right: 12px;
+
+  transition: .2s;
+
+}
+
+a:hover {
+
+  background: var(--background);
+
+}
+
+.active {
+
+  background: #feefc3;
+
+}
+
+mat-icon {
+
+  color: #5f6368;
+
+}

@@ -1,0 +1,62 @@
+<div class="edit-dialog-container" [style.background-color]="noteData.color || '#ffffff'">
+
+  <!-- Title Input -->
+  <div class="input-container header-container">
+    <input
+      type="text"
+      placeholder="Title"
+      [(ngModel)]="noteData.title"
+      class="title-input">
+      
+    <button mat-icon-button (click)="togglePin()">
+      <mat-icon>{{ noteData.pinned ? 'push_pin' : 'push_pin' }}</mat-icon>
+    </button>
+  </div>
+
+  <!-- Description Input -->
+  <div class="input-container">
+    <textarea
+      placeholder="Take a note..."
+      [(ngModel)]="noteData.description"
+      class="desc-input"
+      rows="4">
+    </textarea>
+  </div>
+
+  <!-- Actions -->
+  <div class="actions">
+    <div class="icon-group">
+      <button mat-icon-button>
+        <mat-icon>notifications_none</mat-icon>
+      </button>
+      <button mat-icon-button>
+        <mat-icon>person_add</mat-icon>
+      </button>
+      <button mat-icon-button [matMenuTriggerFor]="colorMenu">
+        <mat-icon>palette</mat-icon>
+      </button>
+      <button mat-icon-button>
+        <mat-icon>image</mat-icon>
+      </button>
+      <button mat-icon-button>
+        <mat-icon>archive</mat-icon>
+      </button>
+      <button mat-icon-button>
+        <mat-icon>more_vert</mat-icon>
+      </button>
+    </div>
+
+    <button mat-button class="close-btn" (click)="close()">Close</button>
+  </div>
+
+</div>
+
+<mat-menu #colorMenu="matMenu" yPosition="above" class="color-palette-menu">
+  <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 8px;">
+    <div *ngFor="let c of colors"
+         [style.background-color]="c"
+         (click)="selectColor(c); $event.stopPropagation();"
+         style="width: 24px; height: 24px; border-radius: 50%; cursor: pointer; border: 1px solid #ddd;">
+    </div>
+  </div>
+</mat-menu>

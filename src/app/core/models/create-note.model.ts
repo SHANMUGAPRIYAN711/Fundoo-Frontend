@@ -1,0 +1,15 @@
+export interface CreateNoteRequest {
+
+  title: string;
+
+  description: string;
+
+  color: string;
+
+  pinned: boolean;
+
+  archived: boolean;
+
+  trashed: boolean;
+
+}

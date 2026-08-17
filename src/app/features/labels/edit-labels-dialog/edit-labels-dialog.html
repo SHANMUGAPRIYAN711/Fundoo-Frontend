@@ -1,0 +1,36 @@
+<h2 mat-dialog-title>Edit Labels</h2>
+
+<mat-dialog-content>
+
+  <!-- Create New Label -->
+  <div class="create-label-row">
+    <button mat-icon-button (click)="newLabelName = ''" [disabled]="!newLabelName.trim()">
+      <mat-icon>close</mat-icon>
+    </button>
+    <input
+      class="label-input"
+      type="text"
+      placeholder="Create new label"
+      [(ngModel)]="newLabelName"
+      (keydown.enter)="createLabel()"
+      maxlength="50">
+    <button mat-icon-button (click)="createLabel()" [disabled]="isCreating || !newLabelName.trim()">
+      <mat-icon>check</mat-icon>
+    </button>
+  </div>
+
+  <mat-divider></mat-divider>
+
+  <!-- Existing Labels -->
+  <div class="label-row" *ngFor="let label of labels">
+    <mat-icon class="label-icon">label</mat-icon>
+    <span class="label-name">{{ label.name }}</span>
+  </div>
+
+  <p *ngIf="labels.length === 0" class="empty-text">No labels yet. Create one above.</p>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="close()">Done</button>
+</mat-dialog-actions>

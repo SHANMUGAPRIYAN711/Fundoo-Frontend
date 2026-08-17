@@ -1,0 +1,33 @@
+<div class="register-container">
+  <mat-card class="register-card">
+    <div class="logo-section">
+      <img src="/images/logo.png" alt="Fundoo Notes" class="logo">
+      <h1>Fundoo Notes</h1>
+      <p>Email Verification</p>
+    </div>
+
+    <mat-card-content>
+
+      <!-- Loading State -->
+      <div class="verify-status" *ngIf="isVerifying">
+        <mat-spinner diameter="48"></mat-spinner>
+        <p class="status-message">{{ message }}</p>
+      </div>
+
+      <!-- Success State -->
+      <div class="verify-status" *ngIf="!isVerifying && isSuccess">
+        <mat-icon class="status-icon success-icon">check_circle</mat-icon>
+        <p class="status-message success-text">{{ message }}</p>
+        <a mat-raised-button color="primary" routerLink="/login">Go to Login</a>
+      </div>
+
+      <!-- Error State -->
+      <div class="verify-status" *ngIf="!isVerifying && !isSuccess">
+        <mat-icon class="status-icon error-icon">error</mat-icon>
+        <p class="status-message error-text">{{ message }}</p>
+        <a mat-raised-button color="primary" routerLink="/login">Back to Login</a>
+      </div>
+
+    </mat-card-content>
+  </mat-card>
+</div>

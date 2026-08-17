@@ -1,0 +1,17 @@
+.add-collab-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.collab-input {
+  flex: 1;
+}
+
+.empty-text {
+  text-align: center;
+  color: #5f6368;
+  font-size: 14px;
+  padding: 16px 0;
+}

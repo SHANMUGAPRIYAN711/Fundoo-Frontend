@@ -1,0 +1,44 @@
+.profile-container {
+  padding: 24px;
+  min-width: 300px;
+  text-align: center;
+}
+
+.avatar-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.avatar-circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #1a73e8;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: 500;
+}
+
+.user-email {
+  margin: 0;
+  font-size: 14px;
+  color: #5f6368;
+}
+
+.profile-actions {
+  padding-top: 20px;
+}
+
+.sign-out-btn {
+  width: 100%;
+
+  mat-icon {
+    margin-right: 8px;
+  }
+}

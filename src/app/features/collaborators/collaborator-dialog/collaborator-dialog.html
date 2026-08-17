@@ -1,0 +1,35 @@
+<h2 mat-dialog-title>Collaborators</h2>
+
+<mat-dialog-content>
+
+  <!-- Current Collaborators List -->
+  <mat-list *ngIf="collaborators.length > 0">
+    <mat-list-item *ngFor="let collab of collaborators">
+      <mat-icon matListItemIcon>person</mat-icon>
+      <div matListItemTitle>{{ collab.email }}</div>
+      <div matListItemMeta>
+        <button mat-icon-button color="warn" (click)="removeCollaborator(collab)" title="Remove">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+    </mat-list-item>
+  </mat-list>
+
+  <p *ngIf="collaborators.length === 0" class="empty-text">No collaborators yet.</p>
+
+  <!-- Add Collaborator -->
+  <div class="add-collab-row">
+    <mat-form-field appearance="outline" class="collab-input">
+      <mat-label>Email address</mat-label>
+      <input matInput type="email" [(ngModel)]="collaboratorEmail" placeholder="Enter email" (keydown.enter)="addCollaborator()">
+    </mat-form-field>
+    <button mat-icon-button color="primary" (click)="addCollaborator()" [disabled]="isAdding || !collaboratorEmail.trim()">
+      <mat-icon>person_add</mat-icon>
+    </button>
+  </div>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="close()">Done</button>
+</mat-dialog-actions>

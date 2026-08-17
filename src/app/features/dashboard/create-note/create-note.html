@@ -1,0 +1,93 @@
+<mat-card class="note-card" [style.background-color]="color">
+
+  <!-- Collapsed View -->
+  <div
+    *ngIf="!isExpanded"
+    class="collapsed"
+    (click)="expand()">
+
+    <span class="placeholder">
+      Take a note...
+    </span>
+
+    <div class="collapsed-icons">
+      <button mat-icon-button (click)="$event.stopPropagation()">
+        <mat-icon>check_box</mat-icon>
+      </button>
+      <button mat-icon-button (click)="$event.stopPropagation()">
+        <mat-icon>brush</mat-icon>
+      </button>
+      <button mat-icon-button (click)="$event.stopPropagation()">
+        <mat-icon>image</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <!-- Expanded View -->
+  <div *ngIf="isExpanded">
+    <div class="title-row">
+      <input
+        [(ngModel)]="title"
+        placeholder="Title"
+        class="title-input">
+
+      <button mat-icon-button (click)="togglePin($event)">
+        <mat-icon>{{ isPinned ? 'push_pin' : 'push_pin' }}</mat-icon>
+      </button>
+    </div>
+
+    <textarea
+      [(ngModel)]="description"
+      placeholder="Take a note..."
+      rows="6"
+      class="description">
+    </textarea>
+
+    <div class="bottom-row">
+      <div class="actions">
+        <button mat-icon-button>
+          <mat-icon>notifications_none</mat-icon>
+        </button>
+        <button mat-icon-button>
+          <mat-icon>person_add</mat-icon>
+        </button>
+        <button mat-icon-button [matMenuTriggerFor]="colorMenu" (click)="$event.stopPropagation()">
+          <mat-icon>palette</mat-icon>
+        </button>
+        <button mat-icon-button>
+          <mat-icon>image</mat-icon>
+        </button>
+        <button mat-icon-button (click)="toggleArchive($event)">
+          <mat-icon>archive</mat-icon>
+        </button>
+        <button mat-icon-button [matMenuTriggerFor]="moreMenu">
+          <mat-icon>more_vert</mat-icon>
+        </button>
+      </div>
+
+      <button
+        mat-button
+        type="button"
+        (click)="close()">
+        Close
+      </button>
+    </div>
+  </div>
+</mat-card>
+
+<mat-menu #moreMenu="matMenu">
+  <!-- Delete not applicable when creating new note, but leaving structure -->
+  <button mat-menu-item>
+    Add label
+  </button>
+</mat-menu>
+
+<mat-menu #colorMenu="matMenu" yPosition="above" class="color-palette-menu">
+  <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 8px;">
+    <div *ngFor="let c of colors"
+         [style.background-color]="c"
+         (click)="selectColor(c); $event.stopPropagation();"
+         style="width: 24px; height: 24px; border-radius: 50%; cursor: pointer; border: 1px solid #ddd;">
+    </div>
+  </div>
+</mat-menu>
